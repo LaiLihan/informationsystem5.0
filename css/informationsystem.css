@@ -1,0 +1,433 @@
+/* 通用樣式 */
+html, body {
+    background-color: #f5f7fa; /* 更淺的背景色 */
+    color: #4a5568; /* 稍微淺一點的文字色 */
+    font-family: 'Inter', sans-serif; /* 字體 */
+    height: 100%; /* 設置高度為視口的100% */
+    width: 100%; /* 設置寬度為視口的100% */
+    overflow: auto; /* 允許必要時出現滾動條 */
+    margin: 0; /* 移除邊距 */
+    padding: 0; /* 移除內距 */
+}
+
+/* 頭部樣式 */
+.main-header, .header-layout {
+    background-color: #1e293b; 
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.header-title {
+    padding-left: 30px;
+    font-size: 30px;
+    color: #fff;
+    font-weight: bold; /* 加粗字體 */
+}
+
+.link-bold {
+    font-size: 25px;
+    font-weight: bold; /* 加粗鏈接 */
+    color: #fff; /* 設定鏈接顏色 */
+    text-decoration: none; /* 去除下劃線 */
+}
+
+.link-bold:last-child {
+    padding-right: 30px;
+}
+
+/* 左側導航樣式 */
+.sidebar {
+    background-color: #cbd5e1; /* 更淺的莫蘭迪灰藍 */
+    font-weight: bold;
+    min-height: 100vh; /* 最小高度 */
+    padding: 20px; /* 內距 */
+    overflow-y: auto; /* 允許在必要時垂直滾動 */
+}
+
+.sidebar .link {
+    color: #475569;
+    font-weight: bold;
+    font-size: 16px;
+    display: block;
+    background-color: transparent;
+    text-decoration: none;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    padding-bottom: 12px; /* 增加底部內邊距，讓分隔線有更好的視覺間距 */
+    margin-bottom: 12px ; /* 保持項目間距 */
+}
+
+.sidebar .link:last-child {
+    border-bottom: none; /* 最後一個大項目不需要分隔線 */
+}
+
+.sidebar .link:hover {
+    color: #64748b; /* 懸停時變為中等深度的藍灰 */
+}
+
+.sidebar .link.active {
+    color: #ffffff; /* 選中時變為白色 */
+    background-color: #94a3b8; /* 加入背景色，與header相同 */
+    padding: 8px 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(148, 163, 184, 0.2); /* 添加陰影 */
+}
+
+.sidebar .list {
+    color: #475569;
+    font-weight: bold;
+    font-size: 15px; /* 子項目字體較小 */
+    display: block;
+    background-color: transparent;
+    text-decoration: none;
+    margin-bottom: 5px;
+    padding: 4px 0 4px 20px; /* 左側縮進 */
+    border-radius: 4px; /* 較小的圓角 */
+    transition: all 0.2s ease;
+    border-bottom: none; /* 確保子項目沒有分隔線 */
+}
+
+.sidebar .list:hover {
+    color: #64748b; /* 懸停時變為中等深度的藍灰 */
+}
+
+.sidebar .list.active {
+    color: #ffffff;
+    background-color: #94a3b8;
+    padding: 4px 12px 4px 20px; /* 保持左側縮進 */
+    border-radius: 4px;
+}
+
+/* 懸停效果 */
+.sidebar .link:hover:not(.active) {
+    color: #64748b;
+    background-color: #e2e8f0; /* 大項目懸停時有背景色 */
+}
+
+.sidebar .list:hover:not(.active) {
+    color: #64748b;
+    padding-left: 25px; /* 懸停時稍微向右移動 */
+}
+
+/* 右側內容區樣式 */
+.content .container {
+    border-radius: 12px;
+    padding: 20px; /* 添加內距 */
+    margin: 40px; /* 添加外距 */
+    background-color: #ffffff;
+    box-shadow: 0 2px 12px rgba(148, 163, 184, 0.12); /* 更柔和的陰影 */
+    width: auto; /* 自動寬度 */
+    max-width: 100%; /* 允許容器佔滿可用寬度 */
+    min-height: 550px; /* 最小高度，允許容器根據內容擴展 */
+}
+
+/* .content .row {
+    height: 80px;
+    justify-content: center;
+    font-size: 50px;
+    color: #B3BAE3;
+    font-weight: bold;
+} */
+
+.scrollspy-example {
+    height: 400px;
+    overflow-y: auto;
+}
+
+/* 公告樣式 */
+/* 公告標題 h3 樣式 */
+.announcement-header h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px; /* h3字體較大 */
+    font-weight: bold; /* 加粗 */
+    color: #4a5568; /* 較淺的文字顏色 */
+    font-family: 'Inter', sans-serif;
+}
+
+/* 公告標題 h4 樣式 */
+.announcement h4 {
+    font-size: 28px; /* h4字體較小 */
+    font-weight: bold; /* 加粗 */
+    color: #4a5568; /* 較淺的文字顏色 */
+    margin-top: 20px; /* 與上一個元素的間隔 */
+    margin-bottom: 5px; /* 與下一個元素的間隔 */
+    font-family: 'Inter', sans-serif;
+}
+
+/* 公告內容 p 樣式 */
+.announcement p {
+    font-size: 18px; /* p字體最小 */
+    color: #4a5568; /* 較淺的文字顏色 */
+    margin-bottom: 5px; /* 與下一個元素的間隔 */
+    font-weight: bold; /* 加粗 */
+    font-family: 'Inter', sans-serif;
+}
+
+/* 公告日期樣式 */
+.date-right {
+    display: block;
+    text-align: right; /* 靠右對齊 */
+    font-weight: bold; /* 加粗 */
+    color: #4a5568; /* 日期顏色 */
+    font-size: 14px; /* 與 p 元素字體大小相同 */
+    font-family: 'Inter', sans-serif;
+    border-bottom: 1px solid #e2e8f0; /* 更淺的分隔線 */
+}
+
+/*公告標題樣式*/
+.announcement-detail-header h3 {
+    text-align: center;
+    /*display: flex;*/
+    align-items: center;
+    justify-content: center;
+    font-size: 50px; /* h3字體較大 */
+    font-weight: bold; /* 加粗 */
+    color: #4a5568; /* 較淺的文字顏色 */
+    font-family: 'Inter', sans-serif;
+}
+
+/* 公告內容樣式 */
+.announcements-detail-container{
+    font-size: 30px;
+    font-weight: bold; /* 加粗 */
+    color: #4a5568; /* 較淺的文字顏色 */
+    font-family: 'Inter', sans-serif;
+}
+/*返回建*/
+.back-button {
+    display: inline-block;
+    margin: 10px 0;
+    color: #000000; /* 設定鏈接顏色 */
+    text-decoration: none; /* 去除下劃線 */
+    font-size: 50px; /* 字體大小 */
+}
+
+.back-button:hover {
+    text-decoration: underline; /* 鼠標懸停時添加下劃線 */
+}
+
+/* 公告日期樣式 */
+.date-detail-right {
+    display: block;
+    text-align: right; /* 靠右對齊 */
+    color: #4a5568; /* 日期顏色 */
+    font-weight: bold; /* 加粗 */
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+}
+/*檔案樣式*/
+.file {
+    color: #FFFFFF; /* 檔案連接顏色 */
+    font-size: 30px;
+    font-family: 'Inter', sans-serif; 
+}
+
+/*檔案下載欄樣式*/
+.download{
+    background-color: #e2e8f0; /* 更淺的背景色 */
+    width: 712px;
+    height: 70px;
+    top: 640px;
+    left: 328px;
+    border-radius: 20px;
+    font-weight: bold; /* 加粗 */
+    color: #f4f5fc; /* 字體顏色 */
+    margin-top: 10px; /* 與上一個元素的間隔 */
+    margin-bottom: 2px; /* 與下一個元素的間隔 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.import-button {
+    position: relative;
+    width: 187px;
+    height: 57px;
+    background: #94a3b8; /* 較淺的莫蘭迪藍 */
+    border-color: #94a3b8;
+    border-radius: 10px;
+    border-width: 0;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: bold;
+    font-size: 30px;
+    line-height: 36px;
+    color: #FFFFFF;
+}
+
+.modal-title{
+    font-weight: bold;
+}
+
+.modal-body{
+    font-weight: bold;
+}
+
+table tr td, table tr th{
+    background-color: rgba(255,255,255, 0) !important;
+}
+.bi-file-earmark-arrow-down-fill {
+    color: #94a3b8; /* 較淺的莫蘭迪藍 */
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* 表格樣式 */
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 0.2px solid #e2e8f0;
+}
+
+.table thead th {
+    background-color: #94a3b8;
+    color: #1a202c; /* 改為深色文字 */
+    border: 0.2px solid #e2e8f0;
+    padding: 12px;
+    font-weight: bold; /* 加粗表頭文字 */
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0.2px solid #e2e8f0;
+}
+
+.table td, .table th {
+    border: 0.2px solid #e2e8f0;
+    padding: 12px;
+    color: #1a202c;
+    font-weight: 500;
+}
+
+.table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* 表格分頁樣式 */
+.pagination .page-link {
+    color: #475569; /* 與sidebar鏈接顏色相同 */
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+    font-weight: bold;
+}
+
+.pagination .page-link:hover {
+    color: #64748b;
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #94a3b8; /* 與其他active狀態相同 */
+    border-color: #94a3b8;
+    color: #ffffff;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #cbd5e1;
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+}
+
+/* 頂部按鈕樣式(修改密碼/登出) */
+.btn-header {
+    background-color: #94a3b8;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(148, 163, 184, 0.2);
+}
+
+.btn-header:hover {
+    background-color: #64748b;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(148, 163, 184, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-header:active {
+    background-color: #475569;
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(148, 163, 184, 0.2);
+}
+
+.btn-header::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-header:hover::before {
+    width: 300%;
+    height: 300%;
+}
+
+/*產生圖表按鈕樣式*/
+.custom-btn {
+    background:rgb(140, 180, 240) !important; /* 莫蘭迪藍色 */
+    border: none !important;
+    color: white !important;
+    font-weight: bold !important;
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    transition: all 0.3s ease !important;
+}
+
+.custom-btn:hover {
+    background: #6B8499 !important; /* 深一點的莫蘭迪藍 */
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
+}
+
+.custom-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+/*範例按鈕樣式*/
+.custom-btn-example {
+    background: #E87070 !important; /* 莫蘭迪藍色 */
+    border: none !important;
+    color: white !important;
+    font-weight: bold !important;
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    transition: all 0.3s ease !important;
+}
+
+.custom-btn-example:hover {
+    background: #B95858 !important; /* 深一點的莫蘭迪藍 */
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
+}
+
+.custom-btn-example:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}

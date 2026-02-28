@@ -1,0 +1,5 @@
+<Files "authlogin.php">
+    <If "%{REQUEST_METHOD} != 'POST'">
+        Redirect 404 /
+    </If>
+</Files>
