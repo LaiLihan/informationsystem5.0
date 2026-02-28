@@ -1,0 +1,7 @@
+# 忽略資料庫連線檔
+php/connect.php
+
+# 忽略所有大型資料庫備份檔
+*.sql
+database/*.sql
+upload/NSYU/nsyu.mp4

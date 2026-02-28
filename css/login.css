@@ -1,0 +1,67 @@
+body{
+    background-color: #efefef;
+}
+
+.title {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+}
+
+.login {
+    color: #353866;
+    font-size: 50px;
+    font-weight: bold;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+.login-button {
+    background-color: #353866;
+    border-color:#353866 ;
+    border-radius: 30px;
+    border-width: 0;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: bold;
+    font-size: 30px;
+    color: #FFFFFF;
+}
+.signup-button {
+    background-color: #353866;
+    border-color:#353866 ;
+    border-radius: 30px;
+    border-width: 0;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: bold;
+    font-size: 30px;
+    color: #FFFFFF;
+}
+.bottomword {
+    color: #353866;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+}
+
+@media (max-width: 576px) {
+    .login-button {
+        font-size: 18px;
+    }
+    .signup-button {
+        font-size: 18px;
+    }
+    label {
+        font-size: 20px;
+    }
+    .bottomword {
+        font-size: 16px;
+    }
+    .title {
+        font-size: 24px;
+    }
+    .login {
+        font-size: 32px;
+    }
+}
