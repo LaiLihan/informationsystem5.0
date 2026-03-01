@@ -97,9 +97,9 @@ function showNewsDetail(id) {
                         fileIds.forEach(fid => {
                             if (fid) {
                                 const file = files.find(f => f.file_id == fid);
-                                if (file) {
+                                if (file) { // 修正href
                                     fileHtml += `
-                                        <a href="#" 
+                                        <a href="${file.filepath}" 
                                         class="d-block text-truncate text-black fs-6 py-2 px-3 mb-2 rounded w-100 text-start fw-normal"
                                         style="background-color:rgba(115, 130, 172, 0.66); font-size: 0.85rem; text-decoration: none;"
                                         onclick="trackDownload('${file.file_id}')" 
