@@ -20,8 +20,8 @@
                         $stmt_file = "SELECT `filename`, `filepath` FROM `newsfile` WHERE `file_id` = '" . $fileId . "'";
                         $name = $db_link->query($stmt_file);
                         $rowname = $name->fetch_assoc();
-                        if ($rowname) {
-                            echo '<a href="#" class="download" onclick="trackDownload(\'' . $fileId . '\')" download="' . $rowname['filename'] . '">' . $rowname['filename'] . '</a>';
+                        if ($rowname) {  //修正href，原本是下載當下網頁的html原始碼，強制命名為pdf
+                            echo '<a href="' . $rowname['filepath'] . '" class="download" onclick="trackDownload(\'' . $fileId . '\')" download="' . $rowname['filename'] . '">' . $rowname['filename'] . '</a>';
                         } 
                     }
                 ?>
