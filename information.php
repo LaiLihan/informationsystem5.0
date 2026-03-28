@@ -30,7 +30,7 @@
         <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
         <!-- Bootstrap CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+        <!--<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">-->
         <link rel="stylesheet" type="text/css" href="./css/informationsystem.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
@@ -38,8 +38,8 @@
         <script type="text/javascript" src="javascript/news.js"></script>
         <script type="text/javascript" src="javascript/schooluploadfile.js"></script>
         <script type="text/javascript" src="javascript/addtest.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+        <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>-->
+        <!--<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>-->
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <!-- Bootstrap Table -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap-table@1.22.2/dist/bootstrap-table.min.js"></script>
@@ -83,7 +83,7 @@
                 <!-- 主體區域 -->
                 <div class="row">
                     <!-- 左側導航欄 -->
-                    <div class="col-2 sidebar">
+                    <div class="col-2 sidebar" id="sidebar">
                         <!-- 導航索引 -->
                         <div>
                             <a class="link active" id="newsLink" data-bs-toggle="pill" data-bs-target="#va" 
@@ -114,7 +114,8 @@
                         <div class="col">
                             <div class="collapse" id="downloads">
                                 <a class="list" id="testresultList" data-bs-toggle="pill" data-bs-target="#multi4" type="button" role="tab" aria-controls="multi4" aria-selected="false">檢定結果</a>  
-                                <a class="list" id="regressionList" data-bs-toggle="pill" data-bs-target="#multi12" type="button" role="tab" aria-controls="multi12" aria-selected="false">書審資料迴歸分析</a> 
+                                <a class="list" id="regressionList" data-bs-toggle="pill" data-bs-target="#multi12" type="button" role="tab" aria-controls="multi12" aria-selected="false">書審資料迴歸分析</a>
+                                <a class="list" id="regressionOlapList" data-bs-toggle="pill" data-bs-target="#multi13" type="button" role="tab" aria-controls="multi13" aria-selected="false">書審資料OLAP</a> <!-- 加一頁書審資料OLAP_NEW -->
                                 <a class="list" id="competeList" data-bs-toggle="pill" data-bs-target="#multi11" type="button" role="tab" aria-controls="multi11" aria-selected="false">競爭校系相關名單</a>
                                 <a class="list" id="fileList" data-bs-toggle="pill" data-bs-target="#ve" type="button" role="tab" aria-controls="ve" aria-selected="false">招生分析研究報告</a>
                             </div>
@@ -184,7 +185,13 @@
                                     <?php include('compete.php')?>
                                 </div>
                                 <div class="tab-pane fade" id="multi12" role="tabpanel" aria-labelledby="multi12-tab">
-                                    <?php include('regression.php')?>
+                                    <?php include('regression4_0.php');?>
+                                </div>
+                                <div class="tab-pane fade" id="multi13" role="tabpanel" aria-labelledby="multi13-tab"><!--新增迴歸OLAP_NEW-->
+                                    <?php 
+                                    
+                                        include('regression.php');//新增迴歸OLAP_NEW
+                                    ?>
                                 </div>
                                 <div class="tab-pane fade" id="vb" role="tabpanel" aria-labelledby="vb-tab">
                                     <?php include('nsyuLearning.php')?>
@@ -337,11 +344,12 @@
         });
     </script>
     <script>
+        /*
         document.addEventListener('DOMContentLoaded', function() {
             localStorage.removeItem("activeLinkId");
             localStorage.removeItem("activeListId");
             localStorage.removeItem("activeNavListId");
-        });
+        });*/
         $( document ).ready(function() {
             // 獲取當前活動連結的ID
             const activeLinkId = localStorage.getItem("activeLinkId");
@@ -413,6 +421,10 @@
                             case "regressionList":
                                 $("#regressionList").addClass("show active");
                                 $("#multi12").addClass("show active");
+                                break;
+                            case "regressionOlapList"://迴歸OLAP_NEW
+                                $("#regressionOlapList").addClass("show active");
+                                $("#multi13").addClass("show active");
                                 break;
                             case "employmentList":
                                 $("#employmentList").addClass("show active");
@@ -488,7 +500,15 @@
                        this.id == "acceptanceList" || this.id == "vacancyList" || this.id == "popularList" || this.id == "academicList"){
                             localStorage.setItem("activeLinkId", "reportLink");
                     }
-                    else if(this.id == "testresultList" || this.id == "competeList" || this.id == "regressionList" || this.id == "fileList"){
+                    
+                    else if(//為了增加OLAP頁面_NEW
+                        this.id == "testresultList" || 
+                        this.id == "competeList" || 
+                        this.id == "regressionList" || 
+                        this.id == "regressionOlapList" || 
+                        this.id == "fileList" ||
+                        this.id == "employmentList"
+                    ){
                         localStorage.setItem("activeLinkId", "downloadLink");
                     }
                     else{

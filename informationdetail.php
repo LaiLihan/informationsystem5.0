@@ -133,7 +133,7 @@ $file = explode("/", $row['file_id']);
                         <div>
                             <a class="link" id="employmentList" data-bs-toggle="pill" data-bs-target="#employment" type="button" role="tab" aria-controls="employment" aria-selected="false">招生專業化就業分析研究報告</a>
                         </div>
-                        </div>
+                        
                         <div>
                             <a class="link" id="statisticLink" data-bs-toggle="collapse" href="#vc" aria-expanded="false" aria-controls="vc" aria-selected="false">最高權限專用統計報表</a>
                         </div>
@@ -195,6 +195,9 @@ $file = explode("/", $row['file_id']);
                                     <?php include('compete.php')?>
                                 </div>
                                 <div class="tab-pane fade" id="multi12" role="tabpanel" aria-labelledby="multi12-tab">
+                                    <?php include('regression4_0.php')?>
+                                </div>
+                                <div class="tab-pane fade" id="multi13" role="tabpanel" aria-labelledby="multi13-tab">
                                     <?php include('regression.php')?>
                                 </div>
                                 <div class="tab-pane fade" id="vb" role="tabpanel" aria-labelledby="vb-tab">
